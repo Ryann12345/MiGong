@@ -1,4 +1,6 @@
 {
-  "unlocked_level": 1,
-  "best_steps": {}
+  "unlocked_level": 2,
+  "best_steps": {
+    "1": 46
+  }
 }
