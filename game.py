@@ -204,12 +204,17 @@ class Game:
         canvas_height = self.canvas.winfo_height()
         
         if canvas_width < 100:
-            canvas_width = self.game_frame.winfo_width() - 40
+            game_frame_width = self.game_frame.winfo_width()
+            canvas_width = game_frame_width - 40 if game_frame_width > 100 else total_width
         if canvas_height < 100:
-            canvas_height = self.game_frame.winfo_height() - 40
+            game_frame_height = self.game_frame.winfo_height()
+            canvas_height = game_frame_height - 40 if game_frame_height > 100 else total_height
+        
+        canvas_width = max(canvas_width, total_width)
+        canvas_height = max(canvas_height, total_height)
         
         scale = min(canvas_width / total_width, canvas_height / total_height, 1.0)
-        actual_tile_size = int(TILE_SIZE * scale)
+        actual_tile_size = max(int(TILE_SIZE * scale), 20)
         
         offset_x = (canvas_width - self.current_level.cols * actual_tile_size) // 2
         offset_y = (canvas_height - self.current_level.rows * actual_tile_size) // 2
@@ -271,7 +276,7 @@ class Game:
         pcy = (py1 + py2) // 2
         pr = actual_tile_size // 3
         
-        self.canvas.create_oval(pcx-pr, pcy-pr, pcx+r, pcy+r, fill='#4169E1', outline='#1E3A8A', width=2)
+        self.canvas.create_oval(pcx-pr, pcy-pr, pcx+pr, pcy+pr, fill='#4169E1', outline='#1E3A8A', width=2)
         self.canvas.create_text(pcx, pcy, text='🧑', font=('Arial', int(actual_tile_size/2.5)))
     
     def _move_player(self, dx, dy):
