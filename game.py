@@ -193,6 +193,9 @@ class Game:
         self.main_frame = tk.Frame(self.master, bg=theme.BG_DARK)
         self.main_frame.pack(fill=tk.BOTH, expand=True)
         
+        top_spacer = tk.Frame(self.main_frame, bg=theme.BG_DARK, height=12)
+        top_spacer.pack(side=tk.TOP)
+        
         self._create_hud_bar()
         
         self._create_game_area()
@@ -212,7 +215,7 @@ class Game:
         separator.pack(fill=tk.X, side=tk.TOP)
         
         left_frame = tk.Frame(self.hud_frame, bg=theme.BG_MEDIUM)
-        left_frame.pack(side=tk.LEFT, fill=tk.Y, padx=theme.PADDING_XL)
+        left_frame.pack(side=tk.LEFT, fill=tk.Y, padx=theme.PADDING_2XL)
         
         level_icon = tk.Label(
             left_frame, text='🏰', font=('Arial', 24),
@@ -248,7 +251,7 @@ class Game:
         self.key_card.pack(side=tk.LEFT, padx=theme.PADDING_SM)
         
         right_frame = tk.Frame(self.hud_frame, bg=theme.BG_MEDIUM)
-        right_frame.pack(side=tk.RIGHT, fill=tk.Y, padx=theme.PADDING_XL)
+        right_frame.pack(side=tk.RIGHT, fill=tk.Y, padx=theme.PADDING_2XL)
         
         self.restart_btn = StyleButton(
             right_frame, text='重新开始',
@@ -270,7 +273,7 @@ class Game:
     
     def _create_game_area(self):
         self.game_outer = tk.Frame(self.main_frame, bg=theme.BG_DARK)
-        self.game_outer.pack(fill=tk.BOTH, expand=True, padx=theme.PADDING_XL, pady=theme.PADDING_LG)
+        self.game_outer.pack(fill=tk.BOTH, expand=True, padx=theme.PADDING_XL, pady=(theme.PADDING_2XL, theme.PADDING_LG))
         
         self.stage_frame = tk.Frame(self.game_outer, bg=theme.BG_CARD)
         self.stage_frame.pack(fill=tk.BOTH, expand=True)
@@ -304,7 +307,7 @@ class Game:
             inner_frame, text='📋', font=('Arial', 20),
             bg=theme.BG_MEDIUM
         )
-        hint_icon.pack(side=tk.LEFT, padx=(theme.PADDING_XL, theme.PADDING_SM))
+        hint_icon.pack(side=tk.LEFT, padx=(theme.PADDING_2XL, theme.PADDING_SM))
         
         self.objective_label = tk.Label(
             inner_frame, text='当前目标：寻找钥匙 → 打开宝箱 → 到达出口',
@@ -313,7 +316,7 @@ class Game:
         self.objective_label.pack(side=tk.LEFT)
         
         shortcut_frame = tk.Frame(self.bottom_frame, bg=theme.BG_MEDIUM)
-        shortcut_frame.pack(side=tk.RIGHT, padx=theme.PADDING_XL)
+        shortcut_frame.pack(side=tk.RIGHT, padx=theme.PADDING_2XL)
         
         shortcut_label = tk.Label(
             shortcut_frame, text='移动: ↑↓←→ | 暂停: P | 重开: R | 返回: ESC',

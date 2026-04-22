@@ -113,7 +113,10 @@ class MainApp:
         self.level_select_frame = tk.Frame(self.root, bg=theme.BG_DARK)
         self.level_select_frame.pack(fill=tk.BOTH, expand=True)
         
-        top_bar = tk.Frame(self.level_select_frame, bg=theme.BG_MEDIUM, height=60)
+        top_spacer = tk.Frame(self.level_select_frame, bg=theme.BG_DARK, height=16)
+        top_spacer.pack(side=tk.TOP)
+        
+        top_bar = tk.Frame(self.level_select_frame, bg=theme.BG_MEDIUM, height=64)
         top_bar.pack(fill=tk.X, side=tk.TOP)
         top_bar.pack_propagate(False)
         
@@ -121,7 +124,7 @@ class MainApp:
         separator.pack(fill=tk.X, side=tk.TOP)
         
         back_container = tk.Frame(top_bar, bg=theme.BG_MEDIUM)
-        back_container.pack(side=tk.LEFT, padx=theme.PADDING_XL, fill=tk.Y)
+        back_container.pack(side=tk.LEFT, padx=theme.PADDING_2XL, fill=tk.Y)
         
         self.back_btn = StyleButton(
             back_container, text='← 返回主菜单',
@@ -130,7 +133,7 @@ class MainApp:
         self.back_btn.pack(fill=tk.Y)
         
         title_container = tk.Frame(self.level_select_frame, bg=theme.BG_DARK)
-        title_container.pack(pady=theme.PADDING_XL)
+        title_container.pack(pady=(theme.PADDING_2XL, theme.PADDING_LG))
         
         level_title = tk.Label(
             title_container, text='选择关卡',
@@ -147,7 +150,7 @@ class MainApp:
         level_subtitle.pack(pady=theme.PADDING_SM)
         
         canvas_frame = tk.Frame(self.level_select_frame, bg=theme.BG_DARK)
-        canvas_frame.pack(fill=tk.BOTH, expand=True, padx=theme.PADDING_XL)
+        canvas_frame.pack(fill=tk.BOTH, expand=True, padx=theme.PADDING_2XL)
         
         canvas_inner = tk.Frame(canvas_frame, bg=theme.BG_DARK)
         canvas_inner.pack()
@@ -159,7 +162,7 @@ class MainApp:
             is_unlocked = level_num <= unlocked_level
             
             level_card = tk.Frame(canvas_inner, bg=theme.BG_CARD)
-            level_card.pack(pady=theme.PADDING_MD, fill=tk.X)
+            level_card.pack(pady=theme.PADDING_LG, fill=tk.X)
             
             level_card.config(
                 highlightbackground=theme.BORDER_MEDIUM if is_unlocked else theme.BORDER_LIGHT,
@@ -167,17 +170,17 @@ class MainApp:
             )
             
             card_inner = tk.Frame(level_card, bg=theme.BG_CARD)
-            card_inner.pack(padx=theme.PADDING_LG, pady=theme.PADDING_MD, fill=tk.X)
+            card_inner.pack(padx=theme.PADDING_2XL, pady=theme.PADDING_LG, fill=tk.X)
             
             left_part = tk.Frame(card_inner, bg=theme.BG_CARD)
             left_part.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
             
             level_icon_text = '🏰' if is_unlocked else '🔒'
             icon_label = tk.Label(
-                left_part, text=level_icon_text, font=('Arial', 28),
+                left_part, text=level_icon_text, font=('Arial', 32),
                 bg=theme.BG_CARD
             )
-            icon_label.pack(side=tk.LEFT, padx=(0, theme.PADDING_MD))
+            icon_label.pack(side=tk.LEFT, padx=(0, theme.PADDING_LG))
             
             info_part = tk.Frame(left_part, bg=theme.BG_CARD)
             info_part.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
@@ -200,7 +203,7 @@ class MainApp:
                 font=theme.FONT_SMALL,
                 bg=theme.BG_CARD, fg=theme.TEXT_SECONDARY if is_unlocked else theme.TEXT_MUTED
             )
-            best_label.pack(anchor=tk.W, pady=(theme.PADDING_XS, 0))
+            best_label.pack(anchor=tk.W, pady=(theme.PADDING_SM, 0))
             
             right_part = tk.Frame(card_inner, bg=theme.BG_CARD)
             right_part.pack(side=tk.RIGHT)
